@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OceoVanta Trading Ltd.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1a2d;
+            color: #e2e8f0;
+        }
+        .bg-ocean-hero {
+            background-image: url('MYBG.png');
+            background-size: cover;
+            background-position: center;
+        }
+        .nav-link:hover {
+            color: #38bdf8;
+        }
+        .gradient-text {
+            background-image: linear-gradient(to right, #60a5fa, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        /* Base styles for all animated sections */
+        .animated-section {
+            opacity: 0;
+            will-change: opacity, transform;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transform: translateY(40px);
+        }
+
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Specific animations for each section */
+        #about.animated-section {
+            transform: translateY(40px);
+        }
+        
+        #services.animated-section {
+            transform: translateY(40px);
+        }
+
+        #products.animated-section {
+            transform: translateY(40px);
+        }
+        
+        #partners.animated-section {
+            transform: translateY(40px);
+        }
+        
+        #contact.animated-section {
+            transform: translateY(40px);
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#1e293b] shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <img class="block h-16 w-auto rounded-md shadow-md" src="logo.png" alt="OceoVanta Trading Ltd. Logo">
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#about" class="nav-link px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#services" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Services</a>
+                        <a href="#products" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Products</a>
+                        <a href="#partners" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Partners</a>
+                        <a href="#contact" class="nav-link px-3 py-2 rounded-md text-sm font-medium bg-blue-500 hover:bg-blue-600 transition duration-300">Contact Us</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden" id="mobile-menu" style="display: none;">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium">Services</a>
+                <a href="#products" class="block px-3 py-2 rounded-md text-base font-medium">Products</a>
+                <a href="#partners" class="block px-3 py-2 rounded-md text-base font-medium">Partners</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium bg-blue-500 transition duration-300">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mt-16">
+
+        <!-- Hero Section -->
+        <section id="hero" class="bg-ocean-hero relative min-h-screen flex items-center justify-center text-center px-4 py-20">
+            <div class="absolute inset-0 bg-black opacity-60"></div>
+            <div class="relative z-10 max-w-4xl mx-auto">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-4">
+                    OceoVanta Trading Ltd.
+                </h1>
+                <p class="text-xl sm:text-2xl font-light text-gray-200 mb-8">
+                    Seamless Ocean Trade, Trusted Brokerage.
+                </p>
+                <a href="#contact" class="inline-block px-8 py-4 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                    Get in Touch
+                </a>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 animated-section">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                        <span class="gradient-text">Company Overview</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        A premier East African marine commodities and brokerage company, strategically located on the Somali coast of the Indian Ocean.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="md:col-span-1">
+                        <p class="text-md sm:text-lg text-gray-300 leading-relaxed mb-6">
+                            OceoVanta Trading Ltd. serves as a trusted bridge between coastal resources and international demand, with a focus on the Gulf Cooperation Council (GCC) and Asia-Pacific markets. We combine local knowledge, global trade expertise, and sustainable practices to position ourselves as the <span class="text-blue-400 font-semibold">gateway to East Africa’s blue economy</span>.
+                        </p>
+                        <p class="text-md sm:text-lg text-gray-300 leading-relaxed">
+                            Our vision is to be East Africa’s leading hub for marine trade and maritime brokerage, connecting ocean wealth with global markets while promoting sustainability and prosperity. Our mission is to responsibly develop and deliver premium marine products and provide world-class brokerage services.
+                        </p>
+                    </div>
+                    <div class="md:col-span-1">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="card p-6 rounded-lg shadow-lg">
+                                <h3 class="text-xl font-semibold mb-2 text-blue-400">Integrity</h3>
+                                <p class="text-gray-400 text-sm">Transparent trade and brokerage practices.</p>
+                            </div>
+                            <div class="card p-6 rounded-lg shadow-lg">
+                                <h3 class="text-xl font-semibold mb-2 text-blue-400">Sustainability</h3>
+                                <p class="text-gray-400 text-sm">Responsible sourcing that protects marine ecosystems.</p>
+                            </div>
+                            <div class="card p-6 rounded-lg shadow-lg">
+                                <h3 class="text-xl font-semibold mb-2 text-blue-400">Excellence</h3>
+                                <p class="text-gray-400 text-sm">Uncompromising standards in product quality.</p>
+                            </div>
+                            <div class="card p-6 rounded-lg shadow-lg">
+                                <h3 class="text-xl font-semibold mb-2 text-blue-400">Global Reach</h3>
+                                <p class="text-gray-400 text-sm">Connecting Africa with Asia and the Gulf.</p>
+                            </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- See More button -->
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-block px-8 py-4 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                        See More
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 px-4 sm:px-6 lg:px-8 bg-[#132339] animated-section">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                        <span class="gradient-text">Our Services</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        We operate on two complementary pillars to provide comprehensive solutions.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1: Marine Trade & Export -->
+                    <div class="card p-8 rounded-lg shadow-lg">
+                        <!-- Placeholder for a professional image or icon -->
+                        <!-- You can replace the SVG below with an image like: <img src="your-marine-trade-image.jpg" alt="Marine Trade" class="w-full h-48 object-cover rounded-lg mb-4"> -->
+                        <div class="text-blue-400 text-3xl mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 mx-auto">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-white text-center">Marine Trade & Export</h3>
+                        <p class="text-gray-400 text-sm text-center">
+                            Supplying high-value marine products such as squalene-rich oils, seafood, sea cucumbers, and seaweed extracts.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 2: Maritime Brokerage & Licensing -->
+                    <div class="card p-8 rounded-lg shadow-lg">
+                        <!-- Placeholder for a professional image or icon -->
+                        <!-- You can replace the SVG below with an image like: <img src="your-brokerage-image.jpg" alt="Brokerage" class="w-full h-48 object-cover rounded-lg mb-4"> -->
+                        <div class="text-blue-400 text-3xl mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 mx-auto">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 009-9H3a9 9 0 009 9z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-white text-center">Maritime Brokerage & Licensing</h3>
+                        <p class="text-gray-400 text-sm text-center">
+                            Facilitating international fishing licenses, vessel access, and compliance with regional fisheries law.
+                        </p>
+                    </div>
+
+                    <!-- Service Card 3: International Shipping Brokerage -->
+                    <div class="card p-8 rounded-lg shadow-lg lg:col-span-1 md:col-span-2">
+                        <!-- Placeholder for a professional image or icon -->
+                        <!-- You can replace the SVG below with an image like: <img src="your-shipping-image.jpg" alt="Shipping" class="w-full h-48 object-cover rounded-lg mb-4"> -->
+                        <div class="text-blue-400 text-3xl mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 mx-auto">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6L6 10M10 6L14 10M10 6L6 14M10 6L14 14" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-white text-center">International Shipping Brokerage</h3>
+                        <p class="text-gray-400 text-sm text-center">
+                            Acting as a trusted intermediary between shipowners and buyers, facilitating chartering and logistics.
+                        </p>
+                    </div>
+                </div>
+                 <!-- See More button -->
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-block px-8 py-4 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                        See More
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Portfolio Section -->
+        <section id="products" class="py-20 px-4 sm:px-6 lg:px-8 animated-section">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                        <span class="gradient-text">Our Product Portfolio</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        Sourced responsibly from the Indian Ocean's richest fishing grounds.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Product Card 1: Marine Oils -->
+                    <div class="card rounded-lg shadow-lg overflow-hidden">
+                        <!-- SVG Placeholder for Marine Oils -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none" class="w-full h-48 object-cover rounded-t-lg">
+                            <rect width="100%" height="100%" fill="#1e293b"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="30" fill="#a5f3fc">Marine Oils</text>
+                        </svg>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Marine Oils</h3>
+                            <p class="text-gray-400 text-sm">
+                                Gulper shark liver oil (high squalene), fish oils, and specialty extracts.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Product Card 2: Seafood -->
+                    <div class="card rounded-lg shadow-lg overflow-hidden">
+                        <!-- SVG Placeholder for Seafood -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none" class="w-full h-48 object-cover rounded-t-lg">
+                            <rect width="100%" height="100%" fill="#1e293b"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="30" fill="#a5f3fc">Seafood</text>
+                        </svg>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Seafood</h3>
+                            <p class="text-gray-400 text-sm">
+                                Tuna, lobster, kingfish, snapper, and grouper (live, frozen, processed).
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Product Card 3: Sea Cucumbers -->
+                    <div class="card rounded-lg shadow-lg overflow-hidden">
+                        <!-- SVG Placeholder for Sea Cucumbers -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none" class="w-full h-48 object-cover rounded-t-lg">
+                            <rect width="100%" height="100%" fill="#1e293b"/>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="30" fill="#a5f3fc">Sea Cucumbers</text>
+                        </svg>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-white">Sea Cucumbers</h3>
+                            <p class="text-gray-400 text-sm">
+                                Premium dried products for Asian markets.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- See More button -->
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-block px-8 py-4 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                        See More
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Partner with Us Section -->
+        <section id="partners" class="py-20 px-4 sm:px-6 lg:px-8 bg-[#132339] animated-section">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                        <span class="gradient-text">Why Partner with OceoVanta?</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+                        Your strategic partner for governments, investors, and global buyers.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="card p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-2 text-blue-400">Strategic Location</h3>
+                        <p class="text-gray-400 text-sm">
+                            Direct access to the Indian Ocean’s richest fishing grounds.
+                        </p>
+                    </div>
+                    <div class="card p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-2 text-blue-400">Trusted Brokerage</h3>
+                        <p class="text-gray-400 text-sm">
+                            Proven experience in securing licenses and facilitating vessel access.
+                        </p>
+                    </div>
+                    <div class="card p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-2 text-blue-400">Global Connectivity</h3>
+                        <p class="text-gray-400 text-sm">
+                            Strong buyer networks across the GCC, China, Southeast Asia, and beyond.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 animated-section">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                        <span class="gradient-text">Contact Us</span>
+                </h2>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-12">
+                    Let's discuss how we can partner to turn marine wealth into sustainable economic growth.
+                </p>
+                <form class="max-w-xl mx-auto bg-[#1e293b] p-8 rounded-lg shadow-lg" id="contact-form">
+                    <div class="mb-4">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required class="w-full px-4 py-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required class="w-full px-4 py-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-6">
+                        <textarea id="message" name="message" rows="5" placeholder="Your Message" required class="w-full px-4 py-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 transition duration-300">
+                        Send Message
+                    </button>
+                </form>
+
+                <!-- Custom Modal for success message -->
+                <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 hidden">
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-xl text-center max-w-sm w-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 text-green-400 mx-auto mb-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <h3 class="text-xl font-bold mb-2 text-white">Message Sent!</h3>
+                        <p class="text-gray-400 mb-6">Thank you for your inquiry. We will get back to you shortly.</p>
+                        <button id="close-modal" class="px-6 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition duration-300">
+                            OK
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1e293b] py-8 text-center text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p>&copy; 2024 OceoVanta Trading Ltd. All Rights Reserved.</p>
+            <p class="mt-2 text-sm">From Indian Ocean to Global Markets.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Handle contact form submission
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        const closeModalButton = document.getElementById('close-modal');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real application, you would send the form data to a backend server here.
+            // For this example, we will just show the success modal.
+            contactForm.reset();
+            successModal.classList.remove('hidden');
+        });
+
+        closeModalButton.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+        });
+
+        // --- New code for scroll animations to trigger on every scroll ---
+
+        // Get all sections to animate
+        const animatedSections = document.querySelectorAll('.animated-section');
+
+        // Check if IntersectionObserver is supported
+        if ('IntersectionObserver' in window) {
+            const observerOptions = {
+                root: null, // relative to the viewport
+                rootMargin: '0px',
+                threshold: 0.2 // trigger when 20% of the item is visible
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // If the element is intersecting (i.e., visible)
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    } else {
+                        // If the element is not intersecting, remove the class to re-enable the animation on next scroll
+                        entry.target.classList.remove('is-visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe each section
+            animatedSections.forEach(section => {
+                observer.observe(section);
+            });
+        } else {
+            // Fallback for browsers that don't support IntersectionObserver
+            animatedSections.forEach(section => {
+                section.style.opacity = '1';
+                section.style.transform = 'translateY(0)';
+            });
+        }
+    </script>
+</body>
+</html>
